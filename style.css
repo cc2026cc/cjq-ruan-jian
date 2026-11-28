@@ -118,12 +118,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
 .f-in a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(122,164,172,.25)}
 .f-in a:hover{color:var(--acc);border-color:var(--acc)}
 
+/* 锚点跳转留出固定导航的高度 */
+[id]{scroll-margin-top:86px}
+
 /* ============ 详情页 ============ */
 .page{padding:48px 0 0;max-width:920px;margin:0 auto}
-.crumb{font-size:12.5px;color:var(--dim2);display:flex;align-items:center;gap:10px}
-.crumb a{color:var(--dim);text-decoration:none}
-.crumb a:hover{color:var(--acc)}
-.dtitle{margin-top:18px;font-size:clamp(29px,4.2vw,48px);line-height:1.16;letter-spacing:-.035em;font-weight:650}
+.crumb a{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--acc);text-decoration:none;
+  border:1px solid rgba(79,227,193,.42);background:var(--acc-soft);padding:9px 16px;border-radius:2px;transition:.2s}
+.crumb a:hover{background:rgba(79,227,193,.2);border-color:var(--acc);transform:translateX(-2px)}
+.dtitle{margin-top:26px;font-size:clamp(29px,4.2vw,48px);line-height:1.16;letter-spacing:-.035em;font-weight:650}
 .dtitle span{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:var(--dim2);margin-top:12px;font-weight:400;text-transform:uppercase}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .badges span{font-size:11.5px;letter-spacing:.02em;color:var(--dim);border:1px solid var(--line);padding:6px 11px;border-radius:2px}
@@ -133,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
 
 /* 获取卡 */
 .getbox{
-  margin-top:34px;border:1px solid rgba(79,227,193,.32);border-radius:3px;padding:26px;
+  margin-top:46px;border:1px solid rgba(79,227,193,.32);border-radius:3px;padding:26px;
   display:grid;grid-template-columns:1fr 168px;gap:30px;align-items:center;
   background:linear-gradient(100deg,rgba(79,227,193,.08),rgba(10,14,19,.2) 62%);
 }
@@ -177,16 +180,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px}
 .flist h3 b{font-family:var(--mono);font-size:10.5px;color:var(--acc);font-weight:400}
 .flist p{font-size:13.5px;line-height:1.85;color:var(--dim2);margin-top:7px}
 
-.steps{counter-reset:s;display:flex;flex-direction:column;gap:20px}
-.steps>div{display:grid;grid-template-columns:34px 1fr;gap:16px}
-.steps>div::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:11px;color:rgba(79,227,193,.55);padding-top:4px}
-.steps h3{font-size:14px;font-weight:500}
-.steps p{font-size:13.5px;line-height:1.9;color:var(--dim2);margin-top:6px}
 
-.kv{display:grid;grid-template-columns:176px 1fr;border-top:1px solid var(--line)}
-.kv dt,.kv dd{padding:14px 0;border-bottom:1px solid rgba(122,164,172,.09);font-size:13.5px}
-.kv dt{color:var(--dim2);font-size:12.5px}
-.kv dd{color:var(--dim);line-height:1.8}
 
 .notice{margin-top:22px;border-left:2px solid rgba(255,196,84,.6);padding:16px 18px;background:rgba(255,196,84,.045);font-size:13.5px;line-height:1.95;color:var(--dim)}
 .notice b{color:var(--warm);font-weight:500}
@@ -213,8 +207,7 @@ body.js .rv{animation:rvIn .8s cubic-bezier(.2,.7,.2,1) both}
   .next .row{grid-template-columns:1fr}
   .wrap,.nav-in{padding-left:20px;padding-right:20px}
   header{padding:58px 0 10px}
-  .kv{grid-template-columns:120px 1fr}
-  .getbox{grid-template-columns:1fr;gap:22px}
+    .getbox{grid-template-columns:1fr;gap:22px}
   .getbox .qr img{max-width:160px}
 }
 @media (max-width:560px){
