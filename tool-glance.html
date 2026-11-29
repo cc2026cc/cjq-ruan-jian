@@ -25,13 +25,12 @@
       <p class="lead">窗口开多了，找起来只能一直按 Alt+Tab。这个软件把开着的窗口全排到屏幕左边，每个都是一张实时小图 —— 不是截图，里面的视频、网页都在动。点哪张，就切到哪个窗口。</p>
 
       <div class="video" id="vid">
-        <video id="v" preload="none" playsinline>
-          <source src="assets/glance-demo.mp4" type="video/mp4">
-        </video>
-        <div class="v-cover" id="vc">
-          <div class="v-play"></div>
-          <div class="v-tx">看它怎么用</div>
-        </div>
+        <video id="v" src="assets/glance-demo.mp4" autoplay muted playsinline controls preload="auto"></video>
+        <button class="snd" type="button" aria-label="开启声音">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>
+          </svg>
+        </button>
       </div>
 
       <section class="dsec">
@@ -39,11 +38,7 @@
         <div class="flist"><div><h3><b>01</b>所有窗口一眼看全</h3><p>排在屏幕左边一列，开着的都在里面；窗口再多也只是压扁，不会挤到屏幕外。</p></div>
           <div><h3><b>02</b>小图是活的</h3><p>视频在放、网页在滚，小窗里同步在动。</p></div>
           <div><h3><b>03</b>点一下就过去</h3><p>点哪张切哪张；最小化的窗口写着「最小化中」，点一下就叫回来。</p></div>
-          <div><h3><b>04</b>顺序能拖</h3><p>常用的卡片拖到上面；不想看到的窗口，右键选「不再显示」。</p></div>
-          <div><h3><b>05</b>拖文件有两条路</h3><p>拖到文件夹或桌面的卡片上，等于直接复制进去；拖到程序卡片上停半秒，会把那个窗口叫出来，再拖进去。</p></div>
-          <div><h3><b>06</b>属性框也跟着</h3><p>改名、设置这类小窗口，会缩在父窗口卡片的右下角，不用满屏幕找。</p></div>
-          <div><h3><b>07</b>收起来不占地方</h3><p>鼠标移开自动收；收起后，最大化的窗口会自动补满那块空间。</p></div>
-          <div><h3><b>08</b>空白处显示时间和占用</h3><p>卡片没占满时，空白处显示时间、CPU、内存，默认就开着，不想要在设置里关掉。</p></div></div>
+          <div><h3><b>04</b>拖文件有两条路</h3><p>拖到文件夹或桌面的卡片上，等于直接复制进去；拖到程序卡片上停半秒，会把那个窗口叫出来，再拖进去。</p></div></div>
       </section>
 
       <div class="getbox" id="price">
@@ -56,7 +51,6 @@
           <div class="c">扫码加我 · 备注「软件」</div>
         </div>
       </div>
-      <div class="notice">第一次打开时 Windows 会弹蓝色提示框，点<b>「更多信息 → 仍要运行」</b>就行。杀毒软件偶尔会误报这类没签名的程序，加个信任即可。</div>
 
       <div class="next">
         <div class="lb">另外两个软件</div>
@@ -66,16 +60,11 @@
     </div>
   </div>
 </main>
-<footer>
-  <div class="wrap f-in">
-    <span>电脑实用效率工具 · 2026</span>
-    <span>全部软件 39 元 · 微信获取</span>
-  </div>
-</footer>
 <script>
   document.body.classList.add('js');
-  var vc=document.getElementById('vc'),v=document.getElementById('v');
-  if(vc){vc.addEventListener('click',function(){vc.classList.add('hide');v.controls=true;v.play();});}
+  document.querySelectorAll('.snd').forEach(function(b){
+    b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');v.muted=false;v.volume=1;b.remove();});
+  });
 </script>
 </body>
 </html>

@@ -25,24 +25,20 @@
       <p class="lead">Windows 只能换壁纸，不能把一张图「盖」在桌面上。这个软件就是干这个的：选一张喜欢的照片盖上去，调成半透明，鼠标扫过的地方会像手电筒一样亮起来，露出真实桌面。</p>
 
       <div class="video" id="vid">
-        <video id="v" preload="none" playsinline>
-          <source src="assets/mask-demo.mp4" type="video/mp4">
-        </video>
-        <div class="v-cover" id="vc">
-          <div class="v-play"></div>
-          <div class="v-tx">看它怎么用</div>
-        </div>
+        <video id="v" src="assets/mask-demo.mp4" autoplay muted playsinline controls preload="auto"></video>
+        <button class="snd" type="button" aria-label="开启声音">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/>
+          </svg>
+        </button>
       </div>
 
       <section class="dsec">
         <h2>它能帮你做什么</h2>
         <div class="flist"><div><h3><b>01</b>照片盖在壁纸上</h3><p>JPG、PNG 都行。选过的图会记住，下次打开直接就在。</p></div>
-          <div><h3><b>02</b>透明度随手调</h3><p>从几乎看不见到 99% 遮住，拖滑杆或者直接填数字都行。</p></div>
-          <div><h3><b>03</b>大小位置能微调</h3><p>缩放、左右上下偏移都能调，方向键一次挪 1 / 5 / 10 像素。</p></div>
-          <div><h3><b>04</b>探照灯，能开也能关</h3><p>鼠标经过的地方亮起来露出真壁纸；光圈半径 80 到 400 自己拖，不想要就关掉。</p></div>
-          <div><h3><b>05</b>开机自动就是设好的样子</h3><p>勾一次「开机自动启动」，以后开机不用管它。</p></div>
-          <div><h3><b>06</b>只盖桌面，不挡窗口</h3><p>开着的程序照样在最上面，它只在壁纸那一层。</p></div>
-          <div><h3><b>07</b>很轻</h3><p>不碰鼠标、不开探照灯的时候，几乎不占电脑资源。</p></div></div>
+          <div><h3><b>02</b>探照灯，能开也能关</h3><p>鼠标经过的地方亮起来露出真壁纸；光圈半径 80 到 400 自己拖，不想要就关掉。</p></div>
+          <div><h3><b>03</b>透明度随手调</h3><p>从几乎看不见到 99% 遮住，拖滑杆或者直接填数字都行。</p></div>
+          <div><h3><b>04</b>只盖桌面，不挡窗口</h3><p>开着的程序照样在最上面，它只在壁纸那一层。</p></div></div>
       </section>
 
       <div class="getbox" id="price">
@@ -55,7 +51,6 @@
           <div class="c">扫码加我 · 备注「软件」</div>
         </div>
       </div>
-      <div class="notice">第一次打开时 Windows 会弹一个蓝色提示框，因为它没买「数字签名」。点<b>「更多信息」</b>，再点<b>「仍要运行」</b>就能打开 —— 这是正常的，不是病毒。</div>
 
       <div class="next">
         <div class="lb">另外两个软件</div>
@@ -65,16 +60,11 @@
     </div>
   </div>
 </main>
-<footer>
-  <div class="wrap f-in">
-    <span>电脑实用效率工具 · 2026</span>
-    <span>全部软件 39 元 · 微信获取</span>
-  </div>
-</footer>
 <script>
   document.body.classList.add('js');
-  var vc=document.getElementById('vc'),v=document.getElementById('v');
-  if(vc){vc.addEventListener('click',function(){vc.classList.add('hide');v.controls=true;v.play();});}
+  document.querySelectorAll('.snd').forEach(function(b){
+    b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');v.muted=false;v.volume=1;b.remove();});
+  });
 </script>
 </body>
 </html>
