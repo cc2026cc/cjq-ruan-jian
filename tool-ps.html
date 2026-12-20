@@ -26,11 +26,6 @@
 
       <div class="video" id="vid">
         <video id="v" src="assets/ps-export.mp4" autoplay muted playsinline controls preload="auto"></video>
-        <button class="snd" type="button" aria-label="开启声音">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 9v6h4l5 4V5L8 9H4z"/><line x1="3" y1="3" x2="21" y2="21"/>
-          </svg>
-        </button>
       </div>
 
       <section class="dsec">
@@ -44,7 +39,7 @@
       
       <div class="getbox" id="price">
         <div>
-          <h3><b>39 元</b>，任意单个软件，<b>99 元</b>，本站所有软件均可下载使用。</h3>
+          <h3><b>39 元</b>，任意单个软件，<b>99 元</b>，本站所有软件都能用。</h3>
           <p>购买软件均提供后续免费更新，加我微信，我把安装包直接发给你；不会装的话，我远程帮你装好，十分钟的事。</p>
         </div>
         <div class="qr">
@@ -63,9 +58,7 @@
 </main>
 <script>
   document.body.classList.add('js');
-  document.querySelectorAll('.snd').forEach(function(b){
-    b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');v.muted=false;v.volume=1;b.remove();});
-  });
+  
 </script>
 </body>
 </html>

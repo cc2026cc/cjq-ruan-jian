@@ -149,10 +149,6 @@ h1 .em{display:block;color:var(--acc)}
 /* 视频 */
 .video{margin-top:44px;position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#04060A}
 .video video{display:block;width:100%;aspect-ratio:16/9;background:#04060A}
-.snd{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;z-index:2;cursor:pointer;
-  display:grid;place-items:center;color:var(--acc);border:1px solid rgba(79,227,193,.55);
-  background:rgba(4,8,11,.72);backdrop-filter:blur(4px);transition:.2s}
-.snd:hover{background:rgba(79,227,193,.2);border-color:var(--acc)}
 
 .dsec{margin-top:52px}
 .dsec>h2{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);
